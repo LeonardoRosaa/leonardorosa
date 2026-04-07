@@ -1,0 +1,153 @@
+* Linear Regression
+
+Linear regression is one of the most important models applied in fields such as astronomy, stock price analysis, health analytics, and more, for predicting quantitative responses in statistics and supervised machine learning. This model assumes that there is a relationship between the predictor variables /X/ and the response /Y/.
+
+** Simple Linear Regression
+
+/Simple linear regression/ is an approach for predicting a response /Y/ based on a single variable /X/, assuming that there exists an approximately linear relationship between /X/ and /Y/.
+
+\begin{equation}
+Y\approx a + bX
+\end{equation}
+
+where /a/ and /b/ are the /intercept/ and /slope/, respectively. The following formulas are used to find these unknown constants:
+
+\begin{equation}
+  \hat b = \frac{\sum_{i=1}^{n} (x_i - \overline x)(y_i - \overline y)}{\sum_{i=1}^{n} (x_i - \overline x)^2}
+\end{equation}
+\begin{equation}
+  \hat a = \overline y - \hat b \overline x
+\end{equation}
+
+where  \(\overline y = \frac{1}{n} \sum_{i=1}^{n} y_i \) and \(\overline x = \frac{1}{n} \sum_{i=1}^{n} x_i \), i.e., the averages of /X/ and /Y/.
+
+*** Improving the Accuracy of the Model
+
+Since perfect prediction isn't always possible, the model introduces /e/, a random error term. This variable represents the lack of fit in the model; other variables may be causing variation in /Y/. Then:
+
+\begin{equation}
+Y = a + bX + e
+\end{equation}
+
+Calculate the error term using the Residual Standard Error (RSE), which represents the deviation of /e/.  
+RSE is given by the formula:
+
+\begin{equation}
+RSE = \sqrt{\frac{1}{n-2}RSS} 
+\end{equation}
+
+\begin{equation}
+RSS =\sum_{i=1}^{n} (y_i - \hat y_i)^2  
+\end{equation}
+
+where \(\hat y = \hat a + \hat b x_i\), and the /Residual Sum of Squares (RSS)/ is the amount of variance that remains unexplained after performing the regression. 
+
+*** R^2 Statistic
+
+The R^2 statistic provides information about the proportion of variance in the dependent variable that is explained by the independent variables. It ranges between 0 and 1, where an R^2 close to 1 indicates a good model fit. The formula for calculating R^2 is:
+
+\begin{equation}
+R^2 = \frac{TSS - RSS}{TSS}
+\end{equation}
+
+\begin{equation}
+TSS = \sum_{i=1}^{n}(y_i - \overline y)^2
+\end{equation}
+
+where /TSS/, the /Total Sum of Squares/, measures the total variance in the response /Y/. 
+
+*** Python
+
+The following piece of code is an implementation of the Linear Regression model using Python and the [[https://numpy.org][NumPy]], a powerful package for scientific computing in Python.
+
+#+BEGIN_SRC python :session :results output :exports both
+import numpy as np
+
+X = np.array([1, 2, 3, 4, 5])
+Y = np.array([5, 10, 15, 20, 25])
+X_mean = np.mean(X)
+Y_mean = np.mean(Y)
+
+a = np.sum((X - X_mean) * (Y - Y_mean)) / np.sum((X - X_mean) ** 2)
+
+b = Y_mean - a * X_mean
+
+Y_prediction = (a + b) * X
+
+RSE = np.sqrt(np.sum((Y - Y_prediction) ** 2) / (len(X) - 2))
+
+print((a + b) * np.array([6, 7, 8]) + RSE)
+#+END_SRC
+
+#+RESULTS:
+: [30. 35. 40.]
+
+However, packages such as [[https://scikit-learn.org/stable/][scikit-learn]] facilitate this process by providing the /Linear Regression/ model with useful regression classes. 
+
+#+BEGIN_SRC python :session :results output :exports both
+import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[1], [2], [3], [4], [5]])
+Y = np.array([[5], [10], [15], [20], [25]])
+
+reg = LinearRegression()
+reg.fit(X, Y)
+
+print(reg.predict([[6], [7], [8]]))
+#+END_SRC
+
+#+RESULTS:
+: [[30.]
+:  [35.]
+:  [40.]]
+
+** Multiple Linear Regression
+
+Frequently, it is necessary to use multiple variables to predict a response /Y/. One way to do this is by extending the /simple linear regression/ model. However, a better approach involves using matrices and some linear algebra.
+
+\begin{equation}
+Y = BX + e
+\end{equation}
+
+where /B/ is calculated using the /normal equation/ that minimizes the sum of squares between the observed data and the predicted values.
+
+\begin{equation}
+B = (X^T X)^{-1} X^T Y
+\end{equation}
+
+To estimate the error term, use the /Residual Sum of Squares/:
+
+\begin{equation}
+RSS = \sum_{i=1}^{n} (y_i - \hat y_i)^2
+\end{equation}
+
+*** Python
+
+It is easy to implement a /multiple linear regression/ model in Python.
+
+#+BEGIN_SRC python :session :results output :exports both
+import numpy as np
+
+def fnA(x):
+    r = 2 if (x % 2 == 0) else 3
+    return [x, r, x + r]
+
+A = np.array([fnA(x) for x in range(0, 100)])
+X = np.array(A[:, [0, 1]])
+Y = np.array(A[:, 2])
+
+x1 = np.transpose(X)
+x2 = x1 @ X
+x3 = x1 @ Y
+x2_inversed = np.linalg.inv(x2) 
+b = x2_inversed @ x3
+
+Y_prediction = X @ b
+
+rss = np.sum((Y - Y_prediction) ** 2)
+print((np.array([[101, 4], [102, 2]]) @ b) + rss)
+#+END_SRC
+
+#+RESULTS:
+: [105. 104.]

@@ -1,0 +1,241 @@
+
+#+LATEX_HEADER: \usepackage{float}
+#+LATEX_HEADER: \usepackage{graphicx}
+
+* Analysis of KNN vs RF vs SVM for Parkinson’s disease classification
+
+Recent studies from Parkison's Foundation show that Parkinson’s disease (PD) 
+affects more than one million people in the U.S. alone. PD is a neurodegenerative 
+disorder that affects the central nervous system, and its symptoms worsen over time.
+The symptoms include tremors, loss of automatic movements, speech changes, 
+and non-motor symptoms such as sleep problems and anxiety. The study demonstrate 
+how to apply machine learning techniques to identify Parkinson’s disease based on 
+speech changes by analyzing speech data from healthy and non-healthy patients.
+
+* Introduction
+
+Parkinson’s disease is an incurable, progressive neurodegenerative disorder. 
+The most common symptoms of PD occur due to the death of neurons in a specific 
+region of the brain called the substantia nigra, which produces dopamine. The 
+disease reduces dopamine production by 60% to 80%, affecting both motor and non-motor 
+functions, such as tremors, loss of movement, muscle rigidity, poor posture and 
+balance, speech changes, sleep problems, and mental health issues.
+
+The main goal of this research is analyze voice signal along with machine learning 
+techniques which are extensively applied in the healthcare sector for Parkinson's 
+disease classification. Through innovation of non-invasive methods this study 
+could contribute to the PD diagostic using public dataset and reach out a 
+great prediction accuracy.
+
+* Methodology
+
+This proposed methodology collects speech data from the Parkisons UCI Machine Learning Repository
+for classify Parkinson's disease, which it contains data of non-healthy (patients with Parkison) 
+and healthy patients. The data is preprocessed, followed by a selection of relavent features and
+split into 80% of the data for training and 20% for testing. Also, potential classes imbalances
+are addressed by Synthetic Minority Over-sampling Technique (SMOTE). The machine learning
+algorithm k-nearest neighbors (KNN), random forest (RF), and support vector machine (SVM)
+are fitted using the training data, and the algorithm is evaluated based on score, precision score,
+recall score, and F1 score.
+
+#+BEGIN_EXPORT latex
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{parkison/methodology.png}
+\caption{Architecture diagram overview}
+\end{figure}
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure>
+  <img src="./articles/parkison/methodology.png" style="width:80%;">
+  <figcaption>Architecture diagram overview</figcaption>
+</figure>
+#+END_EXPORT
+
+** Dataset
+
+The dataset contains voice meansurements from 31 people, 23 indivuals classified
+with Parkinson's disease. A total of 195 voice recording and 24 features.
+
+** Preprocessing
+
+The preprocess consists in remove unnecessary features, split the data into
+80% for training and 20% for testing, and apply SMOTE to address class imbalance.
+
+*** Synthetic Minority Over-sampling Technique (SMOTE)
+
+The Synthetic Minority Over-sampling Technique helps balance the class distribution
+by generating synthetic samples for the minority class.
+
+** Classification algorithms
+
+The classification machine learning algorithms are extensively used in the healthcare
+industry. The models are trained using the trained data, and then they are able to
+perform predictions on new data. This research will use binary classification since 
+the dataset is labeled in a binary format: 0 for healthy and 1 for non-healthy.
+
+*** K-nearest neighbors
+
+The k-nearest neighbors (KNN) is a supervised, non-parametric machine 
+learning algorithm that doesn’t make assumptions about the relationship 
+between the input variables and the outcome. It provides advantages 
+regarding accuracy once the algorithm can find patterns within a dataset.
+
+KNN finds the K nearest neighbors of the query point and assigns the query
+point to the class with the most neighbors, where K is a positive integer.
+The classification label is defined by plurality voting, the label that is 
+most frequently represented among the points.
+
+**** Neighborhood Component Analysis
+
+One of the biggest issues of the k-nearest neighbors algorithm is defining the value
+for K. In order to solve that, the neighborhood component analysis (NCA) is used to
+optimize the leave-one-out (LOO) classification on the training data. NCA assigns
+probabilities to neighbours using a stochastic neighbour model. It applies a softmax
+over the Euclidean distances in the transformed space.
+
+*** Random Forest
+
+The random forest (RF) is an ensemble learning algortihm for classification and regression.
+The algorithm works by creating a large number of trees during training, and it
+votes for the most popular class.
+
+**** Decision trees
+
+Decision trees are a non-parametric supervised learning algorithm. The method begins
+with a root node represeting the entire dataset and recurively splits the data
+into subsets by learning decision rules inferred from the data features.
+
+*** Support vector machine
+
+The Support Vector Machine (SVM) is a versatile algorithm widely used for 
+classification and regression tasks. It functions by identifying the optimal 
+hyperplane that separates data classes, specifically by maximizing the margin, 
+which is the minimum distance between the decision boundary and the nearest data 
+samples. By minimizing the probability of error relative to the learned density 
+model, the algorithm ensures a high degree of accuracy in its predictions.
+
+To handle complex datasets, SVM utilizes kernel functions to perform non-linear 
+classification. These functions map the input data into a higher-dimensional feature
+space, allowing the algorithm to find linear separations in environments where the
+original data coordinates would be inseparable. This transformation makes it possible
+to define clear decision boundaries for even the most intricate data patterns.
+
+** Evaluation methods
+
+The evaluation methods are important to understand how a machine learning is performing,
+and able to make accurate predictions on new unseen data. The most common evaluation 
+methos for classifcation are: score, confusion matrix, precision, recall and F1 score.
+
+*** Confusion matrix
+
+The confusion matrix is a table layout to visualize the performance of a machine 
+learning model for binary classification. This table has four types of outcomes: 
+true positives (TP), false negatives (FN), false positives (FP), and true 
+negatives (TN).
+
+*** Precision
+
+The precision can be defined as the ratio of the true positive predictions by all
+positive predictions of a model.
+
+\begin{equation}
+precision = \frac{TP}{TP+TF}
+\end{equation}
+
+*** Recall
+
+The recall measures the ability of the model to find positive values.
+
+\begin{equation}
+recall = \frac{TP}{TP+FN}
+\end{equation}
+
+*** F1 score
+
+The F1 is defined as the harmonic mean of the precision and recall.
+
+\begin{equation}
+F_1=\frac{2TP}{2TP+FP+FN}
+\end{equation}
+
+* Experiment results
+
+This study considered the proposed methodology, the machine learning methods
+used 22 features of 24 available features after preprocessing combined with feature
+selection and address the imbalace class. The k-nearest neighbour and support vector
+machine has unxpected result after appliyng the SMOTE, the metrics has an small decrease
+compared without SMOTE. The random forest method demonstrate always leading the metrics
+and providing the better results.
+
+#+CAPTION: Evaluation method results
+|Algorithm             |Accuracy  |Precision score|Recall score|F1 score|
+|----------------------+------+-------------------+------------+--------+
+|K-nearest neighbour   |84.62%    |0.96           |0.83        |0.89    |
+|Random Forest         |97.44%    |1.0            |0.97        |0.98    |
+|Support vector machine|82.05%    |0.81           |1.0         |0.89    |
+
+The confustion matrix demonstrated a visual reprensation, and it is possible
+conclude that the random forest has only one prediction mismatch for false 
+positive.
+
+#+BEGIN_EXPORT latex
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{parkison/knn-confusion-matrix.png}
+\caption{KNN confusion matrix}
+\end{figure}
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="text-align: center;">
+  <img src="./articles/parkison/knn-confusion-matrix.png"
+       alt="KNN confusion matrix"
+       style="width:80%;">
+  <figcaption>KNN confusion matrix</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{parkison/rf-confusion-matrix.png}
+\caption{RF confusion matrix}
+\end{figure}
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="text-align: center;">
+  <img src="./articles/parkison/rf-confusion-matrix.png"
+       alt="RF confusion matrix"
+       style="width:80%;">
+  <figcaption>RF confusion matrix</figcaption>
+</figure>
+#+END_EXPORT
+
+#+BEGIN_EXPORT latex
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{parkison/svm-confusion-matrix.png}
+\caption{SVM confusion matrix}
+\end{figure}
+#+END_EXPORT
+
+#+BEGIN_EXPORT html
+<figure style="text-align: center;">
+  <img src="./articles/parkison/svm-confusion-matrix.png"
+       alt="SVM confusion matrix"
+       style="width:80%;">
+  <figcaption>SVM confusion matrix</figcaption>
+</figure>
+#+END_EXPORT
+
+
+* Conclusion
+
+The research highlight the importance of machine learning methods validatations and
+the usage of algorithms for Parkison's disease classification and prevention. The random 
+forest method demonstrated the better leads given it capacity of infer rules
+in the training data.
+
